@@ -2,570 +2,1029 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruban Thirukumaran - Full Stack Developer | IT Educator | YouTuber</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="logo.png"> <!-- Replace 'favicon.png' with the path to your favicon file -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruban Thirukumaran · DevOps & Cloud Engineer</title>
+  <meta name="description" content="DevOps & Cloud Engineer in Dublin. CI/CD, AWS, Kubernetes, Terraform, Apigee APIs and production operations. 3+ years in enterprise environments.">
+  <meta property="og:title" content="Ruban Thirukumaran · DevOps & Cloud Engineer">
+  <meta property="og:description" content="CI/CD, AWS, Kubernetes, Terraform, Apigee APIs and production operations.">
+  <meta property="og:image" content="photo.jpg">
+  <link rel="icon" type="image/png" href="logo.png">
 
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
-            background-color: #f9f9f9;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
-        .header {
-            background-color: #212529;
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #111832;
+      --card: #141c38;
+      --line: #23305a;
+      --text: #e6e9f2;
+      --muted: #9aa4bf;
+      --accent: #4f8cff;
+      --accent-2: #22d3a6;
+      --warn: #f5b84a;
+      --radius: 14px;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    }
 
-        .header img {
-            border-radius: 50%;
-            margin-bottom: 20px;
-            border: 3px solid #fff;
-            width: 180px; /* Keep image size fixed */
-            height: 180px; /* Fixed height as well */
-            object-fit: cover;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .header .lead {
-            font-size: 1.25rem;
-            margin-bottom: 20px;
-        }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
-        .header a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.3s ease;
-        }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .header a:hover {
-            color: #007bff;
-        }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-        .container {
-            margin-top: 50px;
-        }
+    .wrap { width: min(1120px, 92%); margin: 0 auto; }
 
-        .section {
-            padding: 60px 0;
-        }
+    section { padding: 96px 0; }
+    section:nth-of-type(even) { background: var(--bg-2); }
 
-        .section h2 {
-            font-size: 2.5rem;
-            color: #333;
-            font-weight: 600;
-        }
+    .eyebrow {
+      font-family: var(--mono);
+      color: var(--accent-2);
+      font-size: .85rem;
+      letter-spacing: .05em;
+      margin-bottom: 8px;
+    }
 
-        .skills ul,
-        .experience ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 40px; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
 
-        .skills li,
-        .experience li {
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-            color: #555;
-        }
+    .muted { color: var(--muted); }
 
-        .skills li strong,
-        .experience li strong {
-            color: #007bff;
-        }
+    /* ---------- Nav ---------- */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      background: rgba(11, 16, 32, .8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+    nav.scrolled { border-color: var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--mono); font-weight: 600; color: var(--text); }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.4rem; cursor: pointer; }
 
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            margin-bottom: 15px;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
+    /* ---------- Hero ---------- */
+    .hero { padding: 150px 0 90px; background: radial-gradient(ellipse at 80% 0%, rgba(79,140,255,.18), transparent 60%), var(--bg); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .85rem; color: var(--accent-2);
+      border: 1px solid rgba(34,211,166,.35); background: rgba(34,211,166,.08);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(34,211,166,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(34,211,166,0); } 100% { box-shadow: 0 0 0 0 rgba(34,211,166,0); } }
 
-        .contact-form button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 20px 0 30px; max-width: 560px; }
 
-        .contact-form button:hover {
-            background-color: #0056b3;
-        }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem;
+      border: 1px solid var(--line); color: var(--text); background: var(--card);
+      transition: transform .15s, border-color .15s, background .15s; cursor: pointer;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #3b78f0; }
 
-        .card {
-            border: none;
-            border-radius: 10px;
-            background-color: #fff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            transition: box-shadow 0.3s ease;
-        }
+    .socials { display: flex; gap: 18px; margin-top: 28px; }
+    .socials a { color: var(--muted); font-size: 1.35rem; }
+    .socials a:hover { color: var(--text); text-decoration: none; }
 
-        .card:hover {
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
+    /* Terminal */
+    .terminal {
+      background: #070b17; border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; font-family: var(--mono); font-size: .88rem;
+    }
+    .term-bar { display: flex; gap: 7px; padding: 12px 14px; background: #0e1426; border-bottom: 1px solid var(--line); }
+    .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .term-bar i:nth-child(1) { background: #ff5f57; }
+    .term-bar i:nth-child(2) { background: #febc2e; }
+    .term-bar i:nth-child(3) { background: #28c840; }
+    .term-body { padding: 18px 20px; min-height: 290px; white-space: pre-wrap; line-height: 1.75; }
+    .t-prompt { color: var(--accent-2); }
+    .t-ok { color: #28c840; }
+    .t-key { color: var(--accent); }
+    .t-dim { color: #66708c; }
+    .cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--text); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-        footer {
-            background-color: #212529;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
+    /* ---------- Clients strip ---------- */
+    .clients { padding: 40px 0; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .clients .label { text-align: center; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px; }
+    .logo-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .logo-chip {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-width: 150px; height: 64px; padding: 0 18px;
+      background: #f4f6fb; border-radius: 12px; border: 1px solid var(--line);
+      filter: grayscale(1); opacity: .85; transition: filter .25s, opacity .25s, transform .25s;
+    }
+    .logo-chip:hover { filter: none; opacity: 1; transform: translateY(-3px); }
+    .logo-chip img { max-height: 34px; max-width: 120px; object-fit: contain; }
+    .logo-chip .fallback { display: none; font-weight: 700; color: #1b2340; font-size: .95rem; white-space: nowrap; }
+    .logo-chip.no-img img { display: none; }
+    .logo-chip.no-img .fallback { display: inline; }
+    .logo-chip small { display: block; font-size: .7rem; color: #5b6480; font-weight: 500; }
 
-        .social-icons a {
-            color: #fff;
-            font-size: 1.5rem;
-            margin: 0 10px;
-            transition: color 0.3s ease;
-        }
+    /* ---------- Certification & education cards ---------- */
+    .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cert-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      transition: border-color .2s, transform .2s;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .cert-thumb {
+      position: relative; display: block; aspect-ratio: 4 / 3; background: #fff;
+      border-bottom: 1px solid var(--line); overflow: hidden;
+    }
+    .cert-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s; }
+    .cert-card:hover .cert-thumb img { transform: scale(1.03); }
+    .cert-thumb .ph {
+      display: none; position: absolute; inset: 0; place-items: center;
+      background: linear-gradient(135deg, #16204a, #0f1630); color: var(--accent); font-size: 3rem;
+    }
+    .cert-thumb.no-img { cursor: default; }
+    .cert-thumb.no-img img { display: none; }
+    .cert-thumb.no-img .ph { display: grid; }
+    .cert-body { padding: 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .cert-issuer { font-family: var(--mono); font-size: .75rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+    .cert-body h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+    .cert-body p { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+    .cert-body .mono { font-family: var(--mono); font-size: .75rem; word-break: break-all; }
+    .cert-links { margin-top: auto; padding-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; font-size: .88rem; }
+    .badge-valid { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--accent-2); border: 1px solid rgba(34,211,166,.4); border-radius: 999px; padding: 2px 9px; margin-top: 8px; width: fit-content; }
+    .badge-award { color: var(--warn); border-color: rgba(245,184,74,.45); }
+    .sub-h { font-size: 1.3rem; font-weight: 700; margin: 56px 0 20px; display: flex; align-items: center; gap: 10px; }
+    .sub-h:first-of-type { margin-top: 0; }
+    .sub-h i { color: var(--accent); }
+    .edu-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .edu-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .edu-card .icon { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; background: rgba(79,140,255,.14); color: var(--accent); font-size: 1.25rem; margin-bottom: 14px; }
+    .edu-card h4 { font-size: 1.1rem; font-weight: 700; }
+    .edu-card .meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 4px 0 12px; }
+    .edu-card p { color: var(--muted); font-size: .93rem; margin-bottom: 8px; }
+    .edu-card p strong { color: var(--text); }
+    /* ---------- Impact ---------- */
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; }
+    .metric .num { font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; }
+    .metric .num small { font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .metric .from { font-family: var(--mono); font-size: .8rem; color: var(--warn); margin: 4px 0 10px; }
+    .metric p { color: var(--muted); font-size: .92rem; }
 
-        .social-icons a:hover {
-            color: #007bff;
-        }
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; }
+    .about-grid img { width: 240px; height: 240px; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .about-grid p strong { color: var(--text); }
+    .focus { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .focus span { font-size: .85rem; padding: 6px 12px; border-radius: 8px; background: rgba(79,140,255,.12); color: #b9cdff; }
 
-        .nav-links a {
-            color: #fff;
-            padding: 10px;
-            text-decoration: none;
-        }
+    /* ---------- Life in Ireland gallery ---------- */
+    .gallery {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 520px; gap: 16px;
+    }
+    .gallery figure {
+      position: relative; margin: 0; overflow: hidden; cursor: zoom-in;
+      border-radius: var(--radius); border: 1px solid var(--line); background: var(--card);
+    }
+    .gallery figure.big { grid-row: 1 / 3; }
+    .gallery figure::before {
+      content: ""; position: absolute; inset: -30px;
+      background: var(--photo) center / cover no-repeat;
+      filter: blur(26px) brightness(.5); transform: scale(1.1);
+    }
+    .gallery img {
+      position: relative; z-index: 1; display: block;
+      width: 100%; height: 100%; object-fit: contain; transition: transform .5s ease;
+    }
+    .gallery figcaption { z-index: 2; }
+    .gallery figure:hover img { transform: scale(1.05); }
+    .gallery figcaption {
+      position: absolute; inset: auto 0 0 0; padding: 40px 20px 16px;
+      background: linear-gradient(transparent, rgba(5, 8, 20, .88));
+    }
+    .gallery figcaption .tag { font-family: var(--mono); font-size: .72rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .08em; }
+    .gallery figcaption strong { display: block; font-size: 1.05rem; margin-top: 2px; }
+    .gallery figcaption span.sub { display: block; font-size: .85rem; color: #c4cbe0; }
+    .gallery-note { color: var(--muted); margin: -24px 0 28px; max-width: 640px; }
 
-        .nav-links a:hover {
-            color: #007bff;
-        }
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      background: rgba(3, 5, 12, .92); padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .lightbox p { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #c4cbe0; font-size: .95rem; }
+    .lightbox button { position: absolute; top: 18px; right: 22px; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
-        @media (max-width: 768px) {
-            .header {
-                padding: 50px 0;
-            }
+    /* ---------- Skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: border-color .2s; }
+    .skill:hover { border-color: var(--accent); }
+    .skill h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 1rem; }
+    .skill h3 i { color: var(--accent); width: 20px; text-align: center; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tags span { font-family: var(--mono); font-size: .78rem; padding: 4px 9px; border-radius: 6px; background: #0e1530; border: 1px solid var(--line); color: #c9d1e6; }
 
-            .header h1 {
-                font-size: 2rem;
-            }
+    /* ---------- Experience ---------- */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+    .job { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 20px; }
+    .job::before { content: ""; position: absolute; left: -32px; top: 30px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+    .job.minor::before { border-color: var(--muted); }
+    .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; }
+    .job .org { color: var(--accent); font-weight: 600; font-size: .95rem; }
+    .job .when { font-family: var(--mono); font-size: .82rem; color: var(--muted); text-align: right; }
+    .job ul { margin: 16px 0 0 18px; color: var(--muted); }
+    .job li { margin-bottom: 8px; }
+    .job li b { color: var(--text); font-weight: 600; }
+    .job details summary { cursor: pointer; color: var(--accent); font-size: .9rem; margin-top: 12px; list-style: none; }
+    .job details summary::-webkit-details-marker { display: none; }
+    .job details summary::before { content: "+ "; font-family: var(--mono); }
+    .job details[open] summary::before { content: "− "; }
+    .job .tags { margin-top: 14px; }
 
-            .header .lead {
-                font-size: 1rem;
-            }
+    /* ---------- Projects ---------- */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project .icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: rgba(79,140,255,.14); color: var(--accent); font-size: 1.2rem; margin-bottom: 16px; }
+    .project .org { font-size: .85rem; color: var(--accent-2); margin: 4px 0 12px; }
+    .project p { color: var(--muted); font-size: .95rem; margin-bottom: 14px; }
+    .project ul { color: var(--muted); font-size: .92rem; margin: 0 0 16px 18px; }
+    .project ul li { margin-bottom: 6px; }
+    .project .tags { margin-top: auto; }
 
-            .section {
-                padding: 40px 0;
-            }
+    /* ---------- Certs & Education ---------- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .list-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 0; }
+    .row-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+    .row-item:last-child { border-bottom: 0; }
+    .row-item i { color: var(--accent); font-size: 1.25rem; width: 24px; text-align: center; margin-top: 3px; }
+    .row-item h4 { font-size: 1rem; font-weight: 600; }
+    .row-item p { color: var(--muted); font-size: .9rem; }
 
-            .contact-form button {
-                width: 100%;
-            }
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+    .contact-info p { color: var(--muted); margin-bottom: 24px; font-size: 1.05rem; }
+    .contact-line { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .contact-line i { color: var(--accent); width: 20px; text-align: center; }
+    .contact-line a, .contact-line span { color: var(--text); }
+    form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; margin-bottom: 18px;
+      background: #0c1329; color: var(--text); font: inherit;
+      border: 1px solid var(--line); border-radius: 10px; outline: none; transition: border-color .15s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 120px; }
+    form .btn { width: 100%; justify-content: center; }
+    .form-msg { margin-top: 12px; font-size: .9rem; min-height: 1.2em; }
 
-            .nav-links {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
+    footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-            .nav-links a {
-                padding: 8px 0;
-                text-align: center;
-                width: 100%;
-            }
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
 
-            .skills ul,
-            .experience ul {
-                padding-left: 20px;
-            }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cursor, .status::before { animation: none; }
+    }
 
-            .card {
-                margin-bottom: 20px;
-            }
-
-            .header img {
-                width: 150px;
-                height: 150px;
-            }
-        }
-
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Navbar Fix */
-        @media (max-width: 768px) {
-            .navbar .container {
-                display: flex;
-                justify-content: space-between;
-            }
-
-            .navbar-toggler {
-                border: none;
-            }
-
-            .navbar-collapse {
-                flex-grow: 0;
-            }
-        }
-    </style>
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .contact-grid, .two-col, .edu-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .skills, .projects { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .gallery { grid-template-columns: 1fr; grid-template-rows: 480px 480px; }
+      .gallery figure.big { grid-row: auto; }
+      section { padding: 70px 0; }
+      .hero { padding: 120px 0 60px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line); display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 14px 4%; }
+      .skills, .projects, .metrics, .cert-grid { grid-template-columns: 1fr; }
+      .job { padding: 22px; }
+      .job .when { text-align: left; }
+      .about-grid img { width: 180px; height: 180px; }
+    }
+  </style>
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="container">
-            <img src="photo.jpg" alt="Ruban Thirukumaran" class="rounded-circle mb-3">
-            <h1>Ruban Thirukumaran</h1>
-            <p class="lead">
-                Software Engineer | Backend API Developer | Cloud Computing Specialist | AWS Certified Solutions Architect
-            </p>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/ruban-thirukumaran-a462b51b0" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Ruban2107?tab=repositories" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.youtube.com/playlist?list=PLkRRDCs6kaE3aicNdMbD3NzKr-D4tHIFK" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="tel:+3530899594077" target="_blank"><i class="fas fa-phone-alt"></i></a>
-                <a href="mailto:ruban.thiru21@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-    </header>
+  <!-- ===== NAV ===== -->
+  <nav id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand">ruban<span>@</span>devops:~$</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ireland">Ireland</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="nav-links">
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#certifications">Certifications & Awards</a>
-                    <a href="#education">Education</a>
-                    <a href="#contact">Contact</a>
-                </div>
-            </div>
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status">Open to DevOps &amp; Cloud roles</div>
+        <h1>Hi, I'm Ruban.<br>I build <span class="grad">pipelines, platforms</span> and APIs that stay up.</h1>
+        <p class="lead">
+          DevOps &amp; Cloud Engineer in Dublin with 3+ years across CI/CD, AWS, Kubernetes, Terraform,
+          Apigee API engineering and production support for enterprise clients like British Telecom and Meta.
+        </p>
+        <div class="btns">
+          <a href="#contact" class="btn primary"><i class="fa-solid fa-paper-plane"></i> Get in touch</a>
+          <a href="resume.pdf" target="_blank" class="btn"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
         </div>
-    </nav>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/ruban-thirukumaran-a462b51b0" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://github.com/Ruban2107?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="mailto:ruban.thiru21@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="text-center">About Me</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="card p-4 mb-4">
-                        <p>
-                            Results-driven Software Engineer with a Master's in Cloud Computing and 3+ years of experience in API development, cloud technologies, and full-stack web solutions. 
-                            Expertise in AWS, API security, and building scalable, high-performance applications. 
-                            Actively seeking to apply my cloud infrastructure and API integration skills in a dynamic environment.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+      <div class="terminal" aria-label="Terminal animation summarising skills">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </div>
+  </header>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="text-center">Skills</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="card p-4 mb-4">
-                        <ul>
-                            <li><strong>Programming Languages:</strong> Node.js, JavaScript, Java, SQL.</li>
-                            <li><strong>Cloud & DevOps:</strong> AWS, Google APIGEE, Docker, Kubernetes, CI/CD (Git), OAUTH2, JWT, OpenID Connect, Kafka.</li>
-                            <li><strong>Frameworks & Tools:</strong> APIGEE Gateway, RESTful APIs, React, Swagger, YAML, Angular, HTML, CSS, TypeScript.</li>
-                            <li><strong>Testing & Monitoring:</strong> Selenium, JUnit, Cucumber, Postman, Datadog, Splunk, Dynatrace.</li>
-                            <li><strong>IT Support:</strong> Troubleshooting, System Optimization, API Performance Tuning.</li>
-                            <li><strong>Methodologies:</strong> Agile (Scrum), TDD, BDD.</li>
-                            <li><strong>Soft Skills:</strong> Teamwork, Communication, Problem Solving, Adaptability, Leadership.</li>
-                            <li><strong>Core Concepts:</strong> Data Structures & Algorithms.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+  <!-- ===== CLIENTS & EMPLOYERS =====
+       Put each official logo file in the logos/ folder with the file name shown below.
+       Until a file is there, the chip shows the company name as text instead. -->
+  <div class="clients">
+    <div class="wrap">
+      <div class="label">Companies &amp; clients I've worked with</div>
+      <div class="logo-row">
+        <div class="logo-chip" title="British Telecom"><img src="logos/bt.svg" alt="BT"><span class="fallback">BT<small>British Telecom</small></span></div>
+        <div class="logo-chip" title="EE"><img src="logos/ee.svg" alt="EE"><span class="fallback">EE<small>Mobile network</small></span></div>
+        <div class="logo-chip" title="Meta"><img src="logos/meta.svg" alt="Meta"><span class="fallback">Meta<small>Client</small></span></div>
+        <div class="logo-chip" title="ICTS"><img src="logos/icts.png" alt="ICTS"><span class="fallback">ICTS<small>Contract</small></span></div>
+        <div class="logo-chip" title="Genpact"><img src="logos/genpact.svg" alt="Genpact"><span class="fallback">Genpact<small>Employer</small></span></div>
+        <div class="logo-chip" title="Concentrix"><img src="logos/concentrix.svg" alt="Concentrix"><span class="fallback">Concentrix<small>Employer</small></span></div>
+        <div class="logo-chip" title="Torry Harris Integration Solutions"><img src="logos/torry-harris.png" alt="Torry Harris"><span class="fallback">Torry Harris<small>Employer</small></span></div>
+      </div>
+    </div>
+  </div>
 
-    <section id="experience" class="container py-5">
-        <h2 class="text-center mb-4">Experience</h2>
-        
-        <div class="experience-item mb-4">
-            <h4>Full Stack Developer Intern, Teddlo, Ireland</h4>
-            <p><em>June 2024 – December 2024</em></p>
-            <ul>
-                <li>Integrated AWS Cognito for secure user authentication, ensuring smooth sign-up/sign-in processes.</li>
-                <li>Collaborated with the front-end team to implement form fields based on UI mockups.</li>
-                <li>Utilized Atlassian tools (JIRA, Confluence) for project management and documentation.</li>
-                <li>Developed and deployed AWS-based WordPress instances using EC2 and CloudFormation.</li>
-                <li>Built a real-time data pipeline using AWS Kinesis and Lambda, integrating data into DynamoDB.</li>
-                <li>Gained hands-on experience with AWS services (Cognito, EC2, CloudFormation, Lambda, DynamoDB).</li>
-                <li>Applied AWS skills to meet business needs within local standards and privacy regulations.</li>
-                <li>Showcased self-driven learning in AWS through personal projects.</li>
-            </ul>
+  <!-- ===== IMPACT ===== -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="eyebrow">// results, not responsibilities</div>
+      <h2>Impact at a glance</h2>
+      <div class="metrics">
+        <div class="metric reveal">
+          <div class="num">25 <small>min</small></div>
+          <div class="from">↓ from 3 hours</div>
+          <p>Release time across 15 services with Jenkins, Maven, SonarQube &amp; Nexus.</p>
         </div>
-        
-        <div class="experience-item mb-4">
-            <h4>Software Engineer, Torry Harris Integration Solutions, India</h4>
-            <p><em>July 2023 - January 2024</em></p>
-            <ul>
-                <li>Designed scalable, secure API solutions and led API development projects.</li>
-                <li>Implemented API security in Apigee using OAuth 2.0, JWT, API Key, Basic Auth, mTLS, and custom policies.</li>
-                <li>Managed story implementation, conducted code reviews, and optimized API performance.</li>
-                <li>Tracked development tasks in Jira epics and documented designs in Atlassian Wiki.</li>
-                <li>Collaborated with clients to optimize product quality.</li>
-                <li>Key SCRUM team member, facilitating daily stand-ups and sprint planning.</li>
-                <li>Supported testing and production deployment, collaborating with QA and DevOps teams.</li>
-                <li>Mentored junior engineers, conducted KT sessions, and contributed to talent acquisition.</li>
-            </ul>
+        <div class="metric reveal">
+          <div class="num">20 <small>min</small></div>
+          <div class="from">↓ MTTR from 60 min</div>
+          <p>Faster recovery with Prometheus, Grafana &amp; CloudWatch alerting.</p>
         </div>
-        
-        <div class="experience-item mb-4">
-            <h4>Associate Software Engineer, Torry Harris Integration Solutions, India</h4>
-            <p><em>March 2022 - July 2023</em></p>
-            <ul>
-                <li>Developed and maintained RESTful APIs using Google Apigee, Node.js, JavaScript, and XML.</li>
-                <li>Ensured smooth API onboarding and deployments of partner APIs.</li>
-                <li>Managed story implementation, conducted code reviews, and optimized API performance.</li>
-                <li>Contributed to CI/CD pipeline integration for automated deployments.</li>
-                <li>Implemented SonarQube for legacy APIs to enhance code quality.</li>
-                <li>Developed Mocha-Chai test cases for British Telecom APIs.</li>
-                <li>Resolved API security defects by analyzing vulnerabilities and implementing fixes.</li>
-            </ul>
+        <div class="metric reveal">
+          <div class="num">99.9<small>%</small></div>
+          <div class="from">12 apps on EKS</div>
+          <p>Uptime with Docker, Helm, autoscaling and rolling updates.</p>
         </div>
-        
-        <div class="experience-item mb-4">
-            <h4>Associate Software Engineer Trainee, Torry Harris Integration Solutions, India</h4>
-            <p><em>October 2021 - March 2022</em></p>
-            <ul>
-                <li>Assisted senior engineers with API development and troubleshooting.</li>
-                <li>Gained hands-on experience with SOAP, JSON, and API security best practices.</li>
-                <li>Completed training programs on CI/CD, Agile methodologies, and API development tools.</li>
-            </ul>
+        <div class="metric reveal">
+          <div class="num">50<small>+</small></div>
+          <div class="from">Apigee · OAuth 2.0 · mTLS</div>
+          <p>Secure enterprise REST APIs built and supported for British Telecom.</p>
         </div>
-        
-        <div class="experience-item mb-4">
-            <h4>Web Development Intern, Exposys Data Labs, India</h4>
-            <p><em>October 2020 - January 2021</em></p>
-            <ul>
-                <li>Developed a client management web app using Angular, MySQL, and GitHub.</li>
-                <li>Designed responsive UI using HTML, CSS, and JavaScript.</li>
-                <li>Managed Agile sprints, epics, and user stories in Jira.</li>
-                <li>Implemented BDD with Gherkin for test scenarios.</li>
-                <li>Integrated GitHub for version control and project collaboration.</li>
-            </ul>
-        </div>
-    </section>
-    
-
-    <!-- =====================================
-     CERTIFICATIONS SECTION
-     ===================================== -->
-<section id="certifications" class="section">
-    <div class="container">
-      <h2 class="text-center mb-4">
-        <i class="fas fa-certificate me-2"></i>Certifications
-      </h2>
-  
-      <!-- Horizontal Scrolling Row -->
-      <div class="row flex-row flex-nowrap overflow-auto gx-3">
-        
-        <!-- 1. AWS Certified Solutions Architect – Associate -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/aws_certificate.jpg"
-                 alt="AWS Certified Solutions Architect – Associate"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>AWS Certified Solutions Architect – Associate</h3>
-            <p><strong>Issued by:</strong> Amazon</p>
-            <p><strong>Date:</strong> June 2024</p>
-            <p><strong>Credential ID:</strong> UC-ee5a5b25-371c-497e-b693-0f3e899547f1</p>
-          </div>
-        </div>
-  
-        <!-- 2. SQL and Relational Databases (IBM) -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/ibm_SQL_certificate.png"
-                 alt="SQL and Relational Databases"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>SQL and Relational Databases</h3>
-            <p><strong>Issued by:</strong> IBM</p>
-            <p><strong>Date:</strong> February 2025</p>
-            <p><strong>Credential ID:</strong> 1468efc622e0445086d640d9c412f275</p>
-          </div>
-        </div>
-  
-        <!-- 3. All About Planning and Designing UI (Simplilearn) -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/simplilearn_front-end_certificate.png"
-                 alt="All About Planning and Designing UI"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>All About Planning and Designing UI</h3>
-            <p><strong>Issued by:</strong> Simplilearn</p>
-            <p><strong>Date:</strong> January 2025</p>
-            <p><strong>Credential ID:</strong> 7758309</p>
-          </div>
-        </div>
-  
-        <!-- 4. Professional Course on Software Testing (Q-Spiders) -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/qspiders_certificate.jpg"
-                 alt="Professional Course on Software Testing"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>Professional Course on Software Testing</h3>
-            <p><strong>Issued by:</strong> Q-Spiders</p>
-            <p><strong>Date:</strong> August 2021</p>
-            <p><strong>Credential ID:</strong> 71705</p>
-          </div>
-        </div>
-  
-        <!-- 5. Database Management System (NPTEL / IIT Kharagpur) -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/nptel_certificate.jpg"
-                 alt="Database Management System"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>Database Management System</h3>
-            <p><strong>Issued by:</strong> Indian Institute of Technology Kharagpur</p>
-            <p><strong>Date:</strong> September 2019</p>
-          </div>
-        </div>
-  
-        <!-- Feel free to add more certifications here, if needed -->
-  
-      </div><!-- /.row -->
-    </div><!-- /.container -->
+      </div>
+    </div>
   </section>
-  
-  <!-- =====================================
-       AWARDS SECTION
-       ===================================== -->
-  <section id="awards" class="section bg-light">
-    <div class="container">
-      <h2 class="text-center mb-4">
-        <i class="fas fa-trophy me-2"></i>Awards
-      </h2>
-  
-      <!-- Horizontal Scrolling Row -->
-      <div class="row flex-row flex-nowrap overflow-auto gx-3">
-        
-        <!-- Spot Excellence Award -->
-        <div class="col-10 col-md-6 col-lg-4">
-          <div class="card p-4 mb-4">
-            <img src="certificates/spot_excellence_award.jpeg"
-                 alt="Spot Excellence Award"
-                 class="img-fluid mb-3"
-                 style="max-height: 400px; object-fit: contain;">
-            <h3>Spot Excellence Award</h3>
-            <p><strong>Issued by:</strong> Torry Harris Integration Solutions</p>
-            <p><strong>Date:</strong> January 2023</p>
-            <p><strong>Description:</strong> Awarded for high-quality work under tight deadlines.</p>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">// about</div>
+      <h2>From APIs to platforms</h2>
+      <div class="about-grid reveal">
+        <img src="photo.jpg" alt="Portrait of Ruban Thirukumaran">
+        <div>
+          <p>
+            I started as an <strong>API engineer at Torry Harris</strong>, building and securing 50+ Apigee APIs for
+            British Telecom and leading a module through code reviews, releases and production support.
+          </p>
+          <p>
+            After a <strong>Master's in Cloud Computing</strong> at the National College of Ireland, I broadened into
+            reliability and operations: triaging production issues for Meta, supporting BT customers on the front line,
+            and now <strong>automating cloud infrastructure and delivery pipelines</strong> as a DevOps engineer.
+          </p>
+          <p>
+            That mix means I think about systems end to end: how code is built, how it's deployed, how it's monitored,
+            and what the user sees when something breaks.
+          </p>
+          <div class="focus">
+            <span>CI/CD automation</span>
+            <span>Infrastructure as Code</span>
+            <span>Kubernetes on AWS</span>
+            <span>API security</span>
+            <span>Observability</span>
+            <span>Incident response</span>
           </div>
         </div>
-  
-        <!-- Add more awards as needed -->
-  
-      </div><!-- /.row -->
-    </div><!-- /.container -->
+      </div>
+    </div>
   </section>
-  
-      
-    
 
-    <section id="education" class="section bg-light">
-        <div class="container">
-            <h2 class="text-center">Education</h2>
+  <!-- ===== LIFE IN IRELAND =====
+       Photos are in the ireland/ folder: s2.jpg (graduation), s3.jpg (Meta office). -->
+  <section id="ireland">
+    <div class="wrap">
+      <div class="eyebrow">// life in ireland</div>
+      <h2>Studied, graduated &amp; working in Dublin</h2>
+      <p class="gallery-note">From a Master's at the National College of Ireland to production work on the Meta project, Ireland is where I've grown my cloud career.</p>
+      <div class="gallery">
+        <figure class="reveal" data-caption="On the Meta project · Genpact · Dublin, 2026">
+          <img src="ireland/s3.jpg" alt="Ruban at the Meta office in Dublin" loading="lazy">
+          <figcaption>
+            <span class="tag">2026 · Meta project</span>
+            <strong>At the Meta office, Dublin</strong>
+            <span class="sub">Product Reliability Analyst · Genpact</span>
+          </figcaption>
+        </figure>
+        <figure class="reveal" data-caption="Master's graduation · National College of Ireland">
+          <img src="ireland/s2.jpg" alt="Ruban on graduation day" loading="lazy">
+          <figcaption>
+            <span class="tag">Graduation</span>
+            <strong>Master's in Cloud Computing (2:1)</strong>
+            <span class="sub">National College of Ireland</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" aria-label="Close">&times;</button>
+    <img src="" alt="">
+    <p></p>
+  </div>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">// toolbox</div>
+      <h2>Technical skills</h2>
+      <div class="skills">
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-infinity"></i>DevOps &amp; CI/CD</h3>
+          <div class="tags"><span>Jenkins</span><span>Git</span><span>GitHub</span><span>Maven</span><span>SonarQube</span><span>Nexus</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-brands fa-aws"></i>Cloud</h3>
+          <div class="tags"><span>EC2</span><span>S3</span><span>IAM</span><span>VPC</span><span>Lambda</span><span>RDS</span><span>DynamoDB</span><span>CloudWatch</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-brands fa-docker"></i>Containers</h3>
+          <div class="tags"><span>Docker</span><span>Compose</span><span>Kubernetes</span><span>Helm</span><span>EKS</span><span>ECR</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-cubes"></i>Infrastructure as Code</h3>
+          <div class="tags"><span>Terraform</span><span>Ansible</span><span>IaC</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-chart-line"></i>Monitoring</h3>
+          <div class="tags"><span>Prometheus</span><span>Grafana</span><span>CloudWatch</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-plug"></i>API &amp; Integration</h3>
+          <div class="tags"><span>Apigee</span><span>REST</span><span>SOAP</span><span>OAuth 2.0</span><span>OIDC</span><span>JWT</span><span>mTLS</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-brands fa-linux"></i>Linux &amp; Web</h3>
+          <div class="tags"><span>Linux</span><span>Ubuntu</span><span>Bash</span><span>Nginx</span><span>Tomcat</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-vial-circle-check"></i>Testing &amp; Code</h3>
+          <div class="tags"><span>Playwright</span><span>POM</span><span>Mocha/Chai</span><span>Cucumber</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i class="fa-solid fa-database"></i>Databases</h3>
+          <div class="tags"><span>SQL</span><span>RDS</span><span>DynamoDB</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">// git log --career</div>
+      <h2>Experience</h2>
+      <div class="timeline">
+
+        <article class="job reveal">
+          <div class="job-head">
+            <div>
+              <h3>DevOps &amp; Cloud Automation Engineer</h3>
+              <div class="org">ICTS · Contract</div>
+            </div>
+            <div class="when">Nov 2026 – Present<br>Dublin, Ireland</div>
+          </div>
+          <ul>
+            <li>Built Jenkins CI/CD pipelines (GitHub, Maven, SonarQube, Nexus) for 15 services, <b>cutting release time from 3 hours to 25 minutes</b>.</li>
+            <li>Provisioned AWS environments with reusable Terraform modules, <b>reducing setup time by 70%</b> and limiting configuration drift.</li>
+            <li>Containerised 12 applications and deployed to Amazon EKS with Helm and ECR, <b>maintaining 99.9% uptime</b>.</li>
+            <li>Implemented Prometheus, Grafana and CloudWatch alerting, <b>lowering MTTR from 60 to 20 minutes</b>.</li>
+          </ul>
+          <details>
+            <summary>More</summary>
             <ul>
-                <li><strong>Bachelor of Engineering in Computer Science</strong> – Visvesvaraya Technological University, Bangalore, India, Aug 2017 – Aug 2021</li>
-                <li><strong>Master of Science in Cloud Computing (2:1)</strong> – National College of Ireland, Dublin, Ireland, Jan 2024 – Jan 2025</li>
+              <li>Automated Linux patching, backups, and Nginx/Tomcat configuration with Ansible and Bash, saving 8 hours of manual work per week.</li>
+              <li>Integrated Playwright + TypeScript UI tests into Jenkins, reducing regression testing from 2 days to 3 hours.</li>
             </ul>
-            <p><strong>Modules:</strong> Cloud DevOps, Scalable Cloud Programming, Machine Learning, Cloud Architectures, Fog & Edge Computing</p>
-            <p><strong>Project Thesis:</strong> Optimizing Multi-Cloud Deployment for Microservices Using a Greedy Selection Strategy</p>
-        </div>
-    </section>
+          </details>
+          <div class="tags"><span>Jenkins</span><span>Terraform</span><span>EKS</span><span>Helm</span><span>Ansible</span><span>Prometheus</span><span>Playwright</span></div>
+        </article>
 
-    <section id="project-video" class="section">
-        <div class="container">
-            <h2 class="text-center">Project Thesis Video</h2>
-            <p class="text-center">You can watch the embedded video below or click the button to view it directly on YouTube.</p>
-            <div class="text-center">
-                <iframe 
-                    width="560" 
-                    height="315" 
-                    src="https://www.youtube.com/embed/5GxK91eDnJo" 
-                    title="YouTube video player" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-                <br><br>
-                <a href="https://www.youtube.com/watch?v=5GxK91eDnJo" target="_blank" class="btn btn-primary">
-                    Watch on YouTube
-                </a>
+        <article class="job reveal">
+          <div class="job-head">
+            <div>
+              <h3>Product Reliability Analyst</h3>
+              <div class="org">Genpact · Client: Meta (Contract)</div>
             </div>
-        </div>
-    </section>
-    
-    
+            <div class="when">Jan 2026 – Aug 2026<br>Dublin, Ireland</div>
+          </div>
+          <ul>
+            <li>Triaged <b>20–30 product issues per day</b> across Meta platforms by severity and user impact to meet SLA targets.</li>
+            <li>Performed root cause analysis on recurring issues and escalated critical defects through to a verified fix.</li>
+            <li>Built an <b>SLA breach-prevention bot</b> automating deadline tracking, notifications and escalations.</li>
+          </ul>
+          <details>
+            <summary>More</summary>
+            <ul>
+              <li>Reproduced and validated bugs with clear steps, logs and evidence so engineers could diagnose quickly.</li>
+              <li>Monitored issue trends and product health metrics, flagging anomalies early.</li>
+              <li>Authored troubleshooting guides and process documentation used for onboarding.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Incident triage</span><span>RCA</span><span>SLA management</span><span>Automation</span></div>
+        </article>
 
-     <!-- Contact Form Section -->
-     <section id="contact" class="section bg-light">
-        <div class="container">
-            <h2 class="text-center">Looking for New Opportunities</h2>
-            <p class="text-center">I am currently seeking new career opportunities and would love to connect with recruiters and hiring managers. If you're interested in discussing potential job roles, please feel free to reach out to me directly. I am open to exciting challenges and growth in my career.</p>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <!-- Contact Form -->
-                    <form action="https://formspree.io/f/xnnnlnvo" method="POST">
-
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Your Name</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Your Email</label>
-                            <input type="email" class="form-control" id="email" name="email" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Your Message</label>
-                            <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                    
-                    <!-- Contact Info -->
-                    <div class="mt-4">
-                        <h5>Alternatively, you can reach me directly at:</h5>
-                        <ul class="list-unstyled">
-                            <li><i class="fas fa-phone-alt"></i> <a href="tel:+3530899594077">+353 89 959 4077</a></li>
-                            <li><i class="fas fa-envelope"></i> <a href="mailto:ruban.thiru21@gmail.com">ruban.thiru21@gmail.com</a></li>
-                        </ul>
-                    </div>
-                </div>
+        <article class="job minor reveal">
+          <div class="job-head">
+            <div>
+              <h3>Technical Support Specialist</h3>
+              <div class="org">Concentrix · Client: British Telecom</div>
             </div>
+            <div class="when">Oct 2025 – Jan 2026<br>Dublin, Ireland</div>
+          </div>
+          <ul>
+            <li>First-line support for 30+ BT broadband, Wi-Fi and router customers per day, using remote line tests to resolve faults on first contact and reduce engineer visits.</li>
+          </ul>
+        </article>
+
+        <article class="job minor reveal">
+          <div class="job-head">
+            <div>
+              <h3>Shift Manager (Part-time, during Master's)</h3>
+              <div class="org">Burger King</div>
+            </div>
+            <div class="when">Mar 2024 – Oct 2025<br>Dublin, Ireland</div>
+          </div>
+          <ul>
+            <li>Ran shifts end to end alongside full-time study: led the crew, allocated staff to stations, handled peak-hour pressure and resolved customer issues on the spot.</li>
+            <li>Owned opening and closing procedures, cash handling, stock checks and food-safety compliance. Good practice for calm, process-driven operations under pressure.</li>
+          </ul>
+          <div class="tags"><span>Team leadership</span><span>Operations</span><span>Working under pressure</span></div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-head">
+            <div>
+              <h3>Associate Software Engineer · Module Lead</h3>
+              <div class="org">Torry Harris Integration Solutions · Client: British Telecom</div>
+            </div>
+            <div class="when">Oct 2021 – Jan 2024<br>Bangalore, India</div>
+          </div>
+          <ul>
+            <li>Designed, built and maintained <b>50+ RESTful APIs</b> with Google Apigee, Node.js, JavaScript, XML and JSON.</li>
+            <li>Secured APIs with <b>OAuth 2.0, JWT, API keys and mTLS</b> using Apigee policies.</li>
+            <li>Led API onboarding, partner integrations, <b>hybrid cloud migration</b> and production support for enterprise clients.</li>
+            <li>As Module Lead, owned implementation, peer code reviews and API performance tuning; mentored junior engineers.</li>
+          </ul>
+          <details>
+            <summary>More</summary>
+            <ul>
+              <li>Contributed to Jenkins and Git based CI/CD automation, improving release efficiency.</li>
+              <li>Introduced SonarQube analysis for legacy APIs and wrote Mocha/Chai unit tests for BT API services.</li>
+              <li>Worked with architects, QA, DevOps and production support in Agile/Scrum teams.</li>
+              <li>Received the <b>Spot Excellence Award</b> (Jan 2023) for high-quality delivery under tight deadlines.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Apigee</span><span>Node.js</span><span>OAuth 2.0</span><span>mTLS</span><span>Jenkins</span><span>SonarQube</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">// selected work</div>
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project reveal">
+          <div class="icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3>OpenID Provider (IAM API)</h3>
+          <div class="org">British Telecom · Torry Harris</div>
+          <ul>
+            <li>Identity provider serving 1M+ users at 100 requests/second.</li>
+            <li>OIDC, PKCE, SSO, MFA and silent login flows.</li>
+            <li>JWT/JWE tokens, revocation and back-channel logout.</li>
+          </ul>
+          <div class="tags"><span>OIDC</span><span>OAuth 2.0</span><span>JWT/JWE</span><span>Apigee</span></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="icon"><i class="fa-solid fa-tower-cell"></i></div>
+          <h3>Network Status API</h3>
+          <div class="org">BT / EE · Torry Harris</div>
+          <ul>
+            <li>Customer-facing endpoints for network status, coverage, alerts and fault reporting.</li>
+            <li>OAuth 2.0, request validation and response shaping in Apigee JavaScript.</li>
+            <li>Cucumber/Gherkin test suites running in GitLab CI/CD.</li>
+          </ul>
+          <div class="tags"><span>Apigee</span><span>OAuth 2.0</span><span>Cucumber</span><span>GitLab CI</span></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="icon"><i class="fa-solid fa-robot"></i></div>
+          <h3>SLA Breach Prevention Bot</h3>
+          <div class="org">Meta · Genpact</div>
+          <ul>
+            <li>Watches SLA deadlines and flags tickets at risk of breach.</li>
+            <li>Automated notifications and escalation for critical tickets.</li>
+            <li>Gave the team visibility into ticket ageing and pending actions.</li>
+          </ul>
+          <div class="tags"><span>Butterfly Bot</span><span>Workflow automation</span><span>SLA</span></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3>Multi-Cloud Microservices Deployment</h3>
+          <div class="org">Master's thesis · National College of Ireland</div>
+          <ul>
+            <li>Researched how to place microservices across multiple cloud providers to balance cost and performance.</li>
+            <li>Designed and evaluated a greedy selection strategy for choosing deployment targets.</li>
+            <li>Presented the approach and results in a recorded walkthrough.</li>
+          </ul>
+          <div class="cert-links" style="padding-top:0;margin-bottom:14px">
+            <a href="https://www.youtube.com/watch?v=5GxK91eDnJo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Watch the thesis walkthrough</a>
+          </div>
+          <div class="tags"><span>Multi-cloud</span><span>Microservices</span><span>Optimisation</span><span>Research</span></div>
+        </article>
+
+        <!--
+          RECOMMENDED: add a public GitHub project here. Example:
+          <article class="project reveal">
+            <div class="icon"><i class="fa-brands fa-github"></i></div>
+            <h3>EKS Platform with Terraform & Jenkins</h3>
+            <div class="org">Personal project · <a href="https://github.com/Ruban2107/REPO" target="_blank">View code</a></div>
+            <p>VPC + EKS provisioned with Terraform, app deployed via Jenkins and Helm, monitored with Prometheus & Grafana.</p>
+            <div class="tags"><span>Terraform</span><span>EKS</span><span>Helm</span><span>Jenkins</span></div>
+          </article>
+        -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTS & EDUCATION ===== -->
+  <section id="credentials">
+    <div class="wrap">
+      <div class="eyebrow">// credentials</div>
+      <h2>Certifications, awards &amp; education</h2>
+
+      <!-- Certificate images live in the certificates/ folder.
+           If an image is missing, the card shows an icon instead. -->
+      <h3 class="sub-h"><i class="fa-solid fa-certificate"></i> Certifications</h3>
+      <div class="cert-grid">
+
+        <!-- 1. AWS Cloud Practitioner -->
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="certificates/aws_cloud_practitioner.png" target="_blank" rel="noopener">
+            <img src="certificates/aws_cloud_practitioner.png" alt="AWS Certified Cloud Practitioner certificate" loading="lazy">
+            <span class="ph"><i class="fa-brands fa-aws"></i></span>
+          </a>
+          <div class="cert-body">
+            <div class="cert-issuer">Amazon Web Services</div>
+            <h4>AWS Certified Cloud Practitioner</h4>
+            <p>Issued 20 May 2025</p>
+            <p class="mono">Validation no. 9243f5ffbc924c12b0630eb89e830184</p>
+            <span class="badge-valid">Valid until May 2028</span>
+            <div class="cert-links">
+              <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener"><i class="fa-solid fa-circle-check"></i> Verify</a>
+              <a href="certificates/aws_cloud_practitioner.png" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> View</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Agentic AI -->
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="certificates/genome_agentic_ai_beginner.png" target="_blank" rel="noopener">
+            <img src="certificates/genome_agentic_ai_beginner.png" alt="Agentic AI Beginner certificate" loading="lazy">
+            <span class="ph"><i class="fa-solid fa-robot"></i></span>
+          </a>
+          <div class="cert-body">
+            <div class="cert-issuer">Genome.ai</div>
+            <h4>Agentic AI | Beginner</h4>
+            <p>Completed 7 April 2026</p>
+            <p>AI agents, tool use and automated workflows.</p>
+            <div class="cert-links">
+              <a href="certificates/genome_agentic_ai_beginner.png" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> View</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. DevOps Engineering -->
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="certificates/qspiders_devops_certificate.jpg" target="_blank" rel="noopener">
+            <img src="certificates/qspiders_devops_certificate.jpg" alt="DevOps Engineering Training certificate" loading="lazy">
+            <span class="ph"><i class="fa-solid fa-infinity"></i></span>
+          </a>
+          <div class="cert-body">
+            <div class="cert-issuer">Q-Spiders</div>
+            <h4>DevOps Engineering Training</h4>
+            <p>CI/CD, Docker, Kubernetes, Terraform, Ansible and AWS.</p>
+            <div class="cert-links">
+              <a href="certificates/qspiders_devops_certificate.jpg" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> View</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Playwright -->
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="certificates/qspiders_playwright_certificate.jpg" target="_blank" rel="noopener">
+            <img src="certificates/qspiders_playwright_certificate.jpg" alt="Playwright Automation Testing certificate" loading="lazy">
+            <span class="ph"><i class="fa-solid fa-masks-theater"></i></span>
+          </a>
+          <div class="cert-body">
+            <div class="cert-issuer">Q-Spiders</div>
+            <h4>Playwright Automation Testing with TypeScript</h4>
+            <p>UI automation, Page Object Model and data-driven testing.</p>
+            <div class="cert-links">
+              <a href="certificates/qspiders_playwright_certificate.jpg" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> View</a>
+            </div>
+          </div>
+        </article>
+
+
+      </div>
+
+      <h3 class="sub-h"><i class="fa-solid fa-trophy"></i> Awards</h3>
+      <div class="cert-grid">
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="certificates/spot_excellence_award.jpeg" target="_blank" rel="noopener">
+            <img src="certificates/spot_excellence_award.jpeg" alt="Spot Excellence Award" loading="lazy">
+            <span class="ph" style="color:var(--warn)"><i class="fa-solid fa-trophy"></i></span>
+          </a>
+          <div class="cert-body">
+            <div class="cert-issuer">Torry Harris Integration Solutions</div>
+            <h4>Spot Excellence Award</h4>
+            <p>January 2023 · For high-quality delivery under tight deadlines.</p>
+            <span class="badge-valid badge-award">Award</span>
+            <div class="cert-links">
+              <a href="certificates/spot_excellence_award.jpeg" target="_blank" rel="noopener"><i class="fa-solid fa-image"></i> View</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-h"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <div class="icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h4>Master's in Cloud Computing (2:1)</h4>
+          <div class="meta">National College of Ireland, Dublin · Jan 2024 – Feb 2025</div>
+          <p><strong>Modules:</strong> Database Cloud Architectures, Cloud Platform Programming, Cloud DevOpsSec, Scalable Cloud Programming, Research in Computing, Fog &amp; Edge Computing, Blockchain Concepts, Cloud Machine Learning, Data Governance, Compliance &amp; Ethics, Research Project.</p>
+          <p><strong>Thesis:</strong> Optimizing Multi-Cloud Deployment for Microservices Using a Greedy Selection Strategy.</p>
+        </article>
+        <article class="edu-card reveal">
+          <div class="icon"><i class="fa-solid fa-building-columns"></i></div>
+          <h4>Bachelor of Computer Engineering</h4>
+          <div class="meta">HKBK College of Engineering, India · Aug 2017 – Aug 2021</div>
+          <p>Foundations in programming, data structures, databases, networks and operating systems.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow">// let's talk</div>
+      <h2>Hiring for DevOps or Cloud?</h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>I'm open to DevOps, Cloud, SRE, Application Support and API Integration roles. I usually reply within a day.</p>
+          <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:ruban.thiru21@gmail.com">ruban.thiru21@gmail.com</a></div>
+          <div class="contact-line"><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/ruban-thirukumaran-a462b51b0" target="_blank" rel="noopener">linkedin.com/in/ruban-thirukumaran</a></div>
+          <div class="contact-line"><i class="fa-brands fa-github"></i><a href="https://github.com/Ruban2107" target="_blank" rel="noopener">github.com/Ruban2107</a></div>
+          <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>Dublin, Ireland</span></div>
         </div>
-    </section>
 
-   
-    <footer>
-        <p>&copy; 2025 Ruban Thirukumaran. All Rights Reserved.</p>
-    </footer>
+        <form id="contactForm" class="reveal" action="https://formspree.io/f/xnnnlnvo" method="POST">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+          <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Ruban Thirukumaran</span>
+      <span>Hand-built HTML &amp; CSS · no frameworks</span>
+    </div>
+  </footer>
+
+  <script>
+    // Client logos: show the company name if the logo file is missing
+    document.querySelectorAll('.logo-chip img').forEach(img => {
+      const fail = () => img.parentElement.classList.add('no-img');
+      if (img.complete && img.naturalWidth === 0) fail();
+      img.addEventListener('error', fail);
+    });
+
+    // Certificate cards: show an icon if the image file is missing
+    document.querySelectorAll('.cert-thumb img').forEach(img => {
+      const fail = () => {
+        const a = img.parentElement;
+        a.classList.add('no-img');
+        a.removeAttribute('href');
+        const view = a.closest('.cert-card').querySelector('.cert-links a[href="' + img.getAttribute('src') + '"]');
+        if (view) view.remove();
+      };
+      if (img.complete && img.naturalWidth === 0) fail();
+      img.addEventListener('error', fail);
+    });
+
+    // Gallery: blurred backdrop uses the same photo
+    document.querySelectorAll('.gallery figure').forEach(fig => {
+      const src = fig.querySelector('img').getAttribute('src');
+      fig.style.setProperty('--photo', 'url("' + src + '")');
+    });
+
+    // Gallery lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('p');
+    document.querySelectorAll('.gallery figure').forEach(fig => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lbCap.textContent = fig.dataset.caption || '';
+        lb.classList.add('open');
+      });
+    });
+    const closeLb = () => lb.classList.remove('open');
+    lb.addEventListener('click', closeLb);
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav border on scroll
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', false);
+    }));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Terminal animation
+    const lines = [
+      ['<span class="t-prompt">$</span> ', 'whoami'],
+      ['', '<span class="t-key">ruban</span> · DevOps & Cloud Engineer · Dublin', true],
+      ['<span class="t-prompt">$</span> ', 'terraform apply -auto-approve'],
+      ['', '<span class="t-ok">✔</span> vpc, eks, rds, iam <span class="t-dim">— setup time −70%</span>', true],
+      ['<span class="t-prompt">$</span> ', 'helm upgrade --install app ./chart'],
+      ['', '<span class="t-ok">✔</span> 12 services rolled out <span class="t-dim">— uptime 99.9%</span>', true],
+      ['<span class="t-prompt">$</span> ', 'jenkins build --all'],
+      ['', '<span class="t-ok">✔</span> 15 pipelines green <span class="t-dim">— 3h → 25m</span>', true],
+      ['<span class="t-prompt">$</span> ', 'echo $STATUS'],
+      ['', '<span class="t-key">open_to_work=true</span>', true],
+    ];
+    const term = document.getElementById('term');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduce) {
+      term.innerHTML = lines.map(([p, t]) => p + t).join('\n');
+    } else {
+      let html = '';
+      let i = 0;
+      const next = () => {
+        if (i >= lines.length) { term.innerHTML = html + '<span class="cursor"></span>'; return; }
+        const [prefix, text, instant] = lines[i++];
+        if (instant) {
+          html += prefix + text + '\n';
+          term.innerHTML = html + '<span class="cursor"></span>';
+          setTimeout(next, 350);
+          return;
+        }
+        let c = 0;
+        const type = () => {
+          term.innerHTML = html + prefix + text.slice(0, c) + '<span class="cursor"></span>';
+          if (c++ < text.length) setTimeout(type, 38);
+          else { html += prefix + text + '\n'; setTimeout(next, 250); }
+        };
+        type();
+      };
+      setTimeout(next, 500);
+    }
+
+    // Contact form: send without leaving the page
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      msg.style.color = 'var(--muted)';
+      msg.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        form.reset();
+        msg.style.color = 'var(--accent-2)';
+        msg.textContent = 'Thanks! Your message has been sent.';
+      } catch {
+        msg.style.color = '#ff7a7a';
+        msg.textContent = 'Something went wrong. Please email me directly.';
+      }
+    });
+  </script>
 </body>
 
 </html>
