@@ -200,6 +200,15 @@
     .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
     .about-grid p strong { color: var(--text); }
     .focus { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .teach {
+      display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 16px 20px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      color: var(--muted); transition: border-color .2s, transform .2s;
+    }
+    .teach:hover { border-color: #ff4d4d; transform: translateY(-2px); text-decoration: none; }
+    .teach > i:first-child { font-size: 1.9rem; color: #ff4d4d; flex-shrink: 0; }
+    .teach strong { color: var(--text); }
+    .teach .arrow { margin-left: auto; color: var(--muted); flex-shrink: 0; }
     .focus span { font-size: .85rem; padding: 6px 12px; border-radius: 8px; background: rgba(79,140,255,.12); color: #b9cdff; }
 
     /* ---------- Life in Ireland gallery ---------- */
@@ -383,6 +392,7 @@
         <div class="socials">
           <a href="https://www.linkedin.com/in/ruban-thirukumaran-a462b51b0" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
           <a href="https://github.com/Ruban2107?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.youtube.com/@RubanThirukumaranTech" target="_blank" rel="noopener" aria-label="YouTube channel"><i class="fa-brands fa-youtube"></i></a>
           <a href="mailto:ruban.thiru21@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
       </div>
@@ -471,6 +481,11 @@
             <span>Observability</span>
             <span>Incident response</span>
           </div>
+          <a class="teach" href="https://www.youtube.com/@RubanThirukumaranTech" target="_blank" rel="noopener">
+            <i class="fa-brands fa-youtube"></i>
+            <span><strong>I also teach.</strong> On my YouTube channel I run classes on DevOps, APIs and IT fundamentals, breaking real-world tools down for beginners.</span>
+            <i class="fa-solid fa-arrow-right arrow"></i>
+          </a>
         </div>
       </div>
     </div>
@@ -873,6 +888,7 @@
           <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:ruban.thiru21@gmail.com">ruban.thiru21@gmail.com</a></div>
           <div class="contact-line"><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/ruban-thirukumaran-a462b51b0" target="_blank" rel="noopener">linkedin.com/in/ruban-thirukumaran</a></div>
           <div class="contact-line"><i class="fa-brands fa-github"></i><a href="https://github.com/Ruban2107" target="_blank" rel="noopener">github.com/Ruban2107</a></div>
+          <div class="contact-line"><i class="fa-brands fa-youtube"></i><a href="https://www.youtube.com/@RubanThirukumaranTech" target="_blank" rel="noopener">youtube.com/@RubanThirukumaranTech</a></div>
           <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>Dublin, Ireland</span></div>
         </div>
 
